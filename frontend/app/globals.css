@@ -1,0 +1,199 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/public-sans";
+
+@theme {
+  --color-ink: #151a2c;
+  --color-panel: #1d2339;
+  --color-raised: #252c46;
+  --color-line: #313a5a;
+  --color-paper: #eceef6;
+  --color-muted: #9198b4;
+  --color-faint: #646c8c;
+  --color-amber: #f2b84b;
+  --color-amber-dim: #8a6a2e;
+  --color-rec: #ef6b5e;
+  --color-ok: #7fcfa6;
+
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Public Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: 3.5rem;
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+}
+
+@layer base {
+html {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100dvh;
+}
+
+::selection {
+  background: var(--color-amber);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scrollbars that don't shout */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+}
+
+/* ---------- Waveform ---------- */
+@keyframes bar-rise {
+  from { transform: scaleY(0.08); }
+  to { transform: scaleY(1); }
+}
+@keyframes bar-breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.55); }
+}
+.wave-bar {
+  transform-origin: center;
+}
+.wave-intro .wave-bar {
+  animation: bar-rise 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.wave-live .wave-bar.is-head {
+  animation: bar-breathe 1100ms ease-in-out infinite;
+}
+@keyframes rec-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.rec-dot {
+  animation: rec-pulse 1.4s ease-in-out infinite;
+}
+@keyframes caret {
+  50% { opacity: 0; }
+}
+.stream-caret .prose-notes > :last-child::after {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--color-amber);
+  animation: caret 0.9s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-intro .wave-bar,
+  .wave-live .wave-bar.is-head,
+  .rec-dot,
+  .stream-caret .prose-notes > :last-child::after {
+    animation: none;
+  }
+}
+
+/* ---------- Markdown from the LLM ---------- */
+.prose-notes {
+  max-width: 72ch;
+  color: var(--color-paper);
+}
+.prose-notes > * + * {
+  margin-top: 0.75em;
+}
+.prose-notes h1,
+.prose-notes h2,
+.prose-notes h3,
+.prose-notes h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: 1.4em;
+  line-height: 1.25;
+}
+.prose-notes h1 { font-size: 1.35rem; }
+.prose-notes h2 { font-size: 1.2rem; }
+.prose-notes h3, .prose-notes h4 { font-size: 1.05rem; }
+.prose-notes ul,
+.prose-notes ol {
+  padding-left: 1.3em;
+}
+.prose-notes ul { list-style: disc; }
+.prose-notes ol { list-style: decimal; }
+.prose-notes li + li { margin-top: 0.4em; }
+.prose-notes li > ul,
+.prose-notes li > ol { margin-top: 0.35em; }
+.prose-notes li::marker {
+  color: var(--color-amber);
+  font-variant-numeric: tabular-nums;
+}
+.prose-notes ol > li { padding-left: 0.25em; }
+.prose-notes strong { font-weight: 650; color: #fff; }
+.prose-notes em { color: var(--color-paper); }
+.prose-notes a { color: var(--color-amber); text-decoration: underline; text-underline-offset: 3px; }
+.prose-notes code {
+  background: var(--color-raised);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  font-size: 0.9em;
+}
+.prose-notes blockquote {
+  border-left: 2px solid var(--color-amber);
+  padding-left: 1em;
+  color: var(--color-muted);
+}
+.prose-notes table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92em;
+}
+.prose-notes th,
+.prose-notes td {
+  text-align: left;
+  padding: 0.55em 0.75em;
+  border-bottom: 1px solid var(--color-line);
+  vertical-align: top;
+}
+.prose-notes th {
+  color: var(--color-muted);
+  font-weight: 500;
+}
+.prose-notes hr {
+  border: 0;
+  border-top: 1px solid var(--color-line);
+}
+
+/* In chat bubbles, tighter */
+.prose-chat {
+  max-width: none;
+  font-size: 14.5px;
+}
+.prose-chat > * + * {
+  margin-top: 0.55em;
+}
+
+mark.hit {
+  background: color-mix(in oklab, var(--color-amber) 30%, transparent);
+  color: #fff;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+mark.hit.is-current {
+  background: var(--color-amber);
+  color: var(--color-ink);
+}

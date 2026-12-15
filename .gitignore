@@ -26,3 +26,7 @@ Thumbs.db
 *.m4a
 *.mp4
 temp/
+# runtime data from the web UI
+data/
+vector_db/
+downloads/

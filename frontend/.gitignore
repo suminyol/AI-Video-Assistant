@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.env.local
+next-env.d.ts
+*.tsbuildinfo
+package.lock.json
+
+# runtime data from the web UI
+data/
+vector_db/
+downloads/
